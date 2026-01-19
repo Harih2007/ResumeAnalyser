@@ -1,0 +1,55 @@
+.star-border-container {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.star-border-content {
+  position: relative;
+  z-index: 2;
+}
+
+.star-border-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--star-color, cyan),
+    transparent
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: star-border-rotate var(--animation-speed, 5s) linear infinite;
+}
+
+@keyframes star-border-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Glow effect */
+.star-border-container::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--star-color, cyan),
+    transparent
+  );
+  opacity: 0.5;
+  filter: blur(10px);
+  animation: star-border-rotate var(--animation-speed, 5s) linear infinite;
+}

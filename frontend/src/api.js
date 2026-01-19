@@ -10,9 +10,10 @@ const api = axios.create({
   },
 })
 
-export const analyzeResume = async (file) => {
+export const analyzeResume = async (file, jobRole = 'Data Science') => {
   const formData = new FormData()
   formData.append('file', file)
+  formData.append('job_role', jobRole)
   
   const response = await api.post('/analyze', formData)
   return response.data

@@ -1,0 +1,15 @@
+.scroll-reveal {
+  margin: 0;
+  padding: 0;
+}
+
+.scroll-reveal-text {
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+.word {
+  display: inline-block;
+  white-space: pre;
+}
